@@ -1,0 +1,1054 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>新员工服务台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" onload="cssLoaded('font-awesome')">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" media="none" onload="this.media='all'; cssLoaded('font-awesome')">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" onload="cssLoaded('material-icons')">
+    <script>
+        const loadedStyles = {};
+        
+        function cssLoaded(name) {
+            loadedStyles[name] = true;
+        }
+        
+        function checkFallback() {
+            setTimeout(() => {
+                if (!loadedStyles['font-awesome']) {
+                    console.warn('Font Awesome CDN加载失败，使用内置图标');
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        .fa {
+                            display: inline-block;
+                            font: normal normal normal 14px/1 FontAwesome;
+                            font-size: inherit;
+                            text-rendering: auto;
+                            -webkit-font-smoothing: antialiased;
+                            -moz-osx-font-smoothing: grayscale;
+                        }
+                        .fa::before {
+                            content: '★';
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }, 5000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', checkFallback);
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00B4AA',
+                        'primary-light': '#E6F7F6',
+                        'primary-dark': '#008A82',
+                        'neutral-100': '#F5F7FA',
+                        'neutral-200': '#E4E7ED',
+                        'neutral-300': '#C0C4CC',
+                        'neutral-400': '#909399',
+                        'neutral-500': '#606266',
+                        'neutral-600': '#303133',
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .accordion-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+            .accordion-content.active {
+                max-height: 1000px;
+                transition: max-height 0.5s ease-in;
+            }
+            .rotate-180 {
+                transform: rotate(180deg);
+            }
+            .tab-content {
+                display: none;
+            }
+            .tab-content.active {
+                display: block;
+                animation: fadeIn 0.3s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: 15px;
+                top: 40px;
+                bottom: -20px;
+                width: 2px;
+                background-color: #00B4AA;
+            }
+            .timeline-item:last-child::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans text-neutral-600 min-h-screen pb-20">
+    <!-- 顶部状态栏模拟 -->
+    <div class="bg-primary h-6 w-full"></div>
+    
+    <!-- 头部标题栏 -->
+    <header class="bg-primary text-white sticky top-0 z-50 shadow-md">
+        <div class="flex items-center justify-between px-4 py-3">
+            <button class="text-white text-xl">
+                <i class="fa fa-arrow-left"></i>
+            </button>
+            <h1 id="page-title" class="text-xl font-semibold">入职指南</h1>
+            <button class="text-white text-xl">
+                <i class="fa fa-ellipsis-v"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="px-4 py-4">
+        <!-- 入职指南模块 -->
+        <div id="tab-onboarding" class="tab-content active">
+            <!-- 入职流程时间轴 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-map-signs text-primary mr-2"></i>入职流程
+                </h2>
+                <div class="space-y-4">
+                    <div class="timeline-item relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark">报到</h3>
+                            <p class="text-sm text-neutral-500">提交入职材料，领取工牌</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fa fa-plus-square"></i>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark">体检</h3>
+                            <p class="text-sm text-neutral-500">指定医院入职体检</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fa fa-file-text"></i>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark">签合同</h3>
+                            <p class="text-sm text-neutral-500">签订劳动合同及保密协议</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fa fa-book"></i>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark">入职培训</h3>
+                            <p class="text-sm text-neutral-500">参加新员工集中培训</p>
+                        </div>
+                    </div>
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fa fa-briefcase"></i>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark">上岗</h3>
+                            <p class="text-sm text-neutral-500">部门报到，开始工作</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 必备材料清单 - 手风琴 -->
+            <div class="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div class="accordion-header cursor-pointer flex items-center justify-between px-4 py-4 border-b border-neutral-200" onclick="toggleAccordion(this)">
+                    <h2 class="text-lg font-bold text-neutral-600 flex items-center">
+                        <i class="fa fa-list-alt text-primary mr-2"></i>必备材料清单
+                    </h2>
+                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="px-4 py-4 space-y-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3 text-lg"></i>
+                            <span>身份证正反复印件 ×2</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3 text-lg"></i>
+                            <span>学历/学位证书复印件</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3 text-lg"></i>
+                            <span>入职体检报告（有效期3个月）</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3 text-lg"></i>
+                            <span>一寸免冠蓝底照片 ×4</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3 text-lg"></i>
+                            <span>银行卡复印件（工资卡）</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3 text-lg"></i>
+                            <span>离职证明（如有）</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 首日注意事项 - 手风琴 -->
+            <div class="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div class="accordion-header cursor-pointer flex items-center justify-between px-4 py-4 border-b border-neutral-200" onclick="toggleAccordion(this)">
+                    <h2 class="text-lg font-bold text-neutral-600 flex items-center">
+                        <i class="fa fa-exclamation-triangle text-primary mr-2"></i>首日注意事项
+                    </h2>
+                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="px-4 py-4 space-y-3">
+                        <div class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mr-3 mt-1"></i>
+                            <div>
+                                <span class="font-medium">报到地点：</span>
+                                <span class="text-neutral-500">集团总部1楼员工服务大厅</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa fa-clock-o text-primary mr-3 mt-1"></i>
+                            <div>
+                                <span class="font-medium">报到时间：</span>
+                                <span class="text-neutral-500">工作日上午9:00</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa fa-user text-primary mr-3 mt-1"></i>
+                            <div>
+                                <span class="font-medium">对接人：</span>
+                                <span class="text-neutral-500">人力资源部 李老师 188XXXX1234</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa fa-black-tie text-primary mr-3 mt-1"></i>
+                            <div>
+                                <span class="font-medium">着装要求：</span>
+                                <span class="text-neutral-500">商务休闲风格</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 常见QA问答 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-question-circle text-primary mr-2"></i>常见QA问答
+                </h2>
+                <div class="space-y-3">
+                    <div class="border border-neutral-200 rounded-xl overflow-hidden">
+                        <div class="qa-question cursor-pointer flex items-center justify-between px-4 py-3 bg-neutral-50" onclick="toggleQA(this)">
+                            <span class="font-medium text-sm">Q: 入职当天需要带哪些材料？</span>
+                            <i class="fa fa-plus text-primary text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="qa-answer hidden px-4 py-3 bg-white text-sm text-neutral-500 border-t border-neutral-200">
+                            A: 请携带身份证、学历证书原件及复印件，体检报告，一寸照片4张，以及银行卡复印件。如有离职证明也请一并带来。
+                        </div>
+                    </div>
+                    <div class="border border-neutral-200 rounded-xl overflow-hidden">
+                        <div class="qa-question cursor-pointer flex items-center justify-between px-4 py-3 bg-neutral-50" onclick="toggleQA(this)">
+                            <span class="font-medium text-sm">Q: 体检有指定医院吗？</span>
+                            <i class="fa fa-plus text-primary text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="qa-answer hidden px-4 py-3 bg-white text-sm text-neutral-500 border-t border-neutral-200">
+                            A: 是的，请前往公司指定的三甲医院进行入职体检，具体医院名单可在入职邮件中查看或咨询HR。
+                        </div>
+                    </div>
+                    <div class="border border-neutral-200 rounded-xl overflow-hidden">
+                        <div class="qa-question cursor-pointer flex items-center justify-between px-4 py-3 bg-neutral-50" onclick="toggleQA(this)">
+                            <span class="font-medium text-sm">Q: 入职培训持续多长时间？</span>
+                            <i class="fa fa-plus text-primary text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="qa-answer hidden px-4 py-3 bg-white text-sm text-neutral-500 border-t border-neutral-200">
+                            A: 新员工集中培训为期3天，涵盖公司文化、制度流程、安全培训等内容，之后还有部门岗位培训。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 办公指南模块 -->
+        <div id="tab-office" class="tab-content">
+            <!-- 办公系统账号开通 -->
+            <div class="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div class="accordion-header cursor-pointer flex items-center justify-between px-4 py-4 border-b border-neutral-200" onclick="toggleAccordion(this)">
+                    <h2 class="text-lg font-bold text-neutral-600 flex items-center">
+                        <i class="fa fa-key text-primary mr-2"></i>办公系统账号开通
+                    </h2>
+                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="px-4 py-4 space-y-4">
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark mb-2">OA系统</h3>
+                            <p class="text-sm text-neutral-500 mb-2">入职后1个工作日内自动开通，账号为工号，初始密码为身份证后6位</p>
+                            <a href="#" class="text-primary text-sm font-medium">立即登录 →</a>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark mb-2">企业邮箱</h3>
+                            <p class="text-sm text-neutral-500 mb-2">格式：姓名拼音@powercorp.com，初始密码通过短信发送</p>
+                            <a href="#" class="text-primary text-sm font-medium">立即登录 →</a>
+                        </div>
+                        <div class="bg-primary-light rounded-xl p-3">
+                            <h3 class="font-semibold text-primary-dark mb-2">企业微信</h3>
+                            <p class="text-sm text-neutral-500 mb-2">使用入职登记手机号注册，自动加入企业组织架构</p>
+                            <a href="#" class="text-primary text-sm font-medium">下载APP →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IT支持联系方式 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-headphones text-primary mr-2"></i>IT支持联系方式
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-primary-light rounded-xl p-4 text-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-phone text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-sm">服务热线</h3>
+                        <p class="text-primary text-lg font-bold">020-12345678</p>
+                    </div>
+                    <div class="bg-primary-light rounded-xl p-4 text-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-envelope text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-sm">支持邮箱</h3>
+                        <p class="text-primary text-xs font-medium">it-help@powercorp.com</p>
+                    </div>
+                </div>
+                <div class="mt-3 bg-neutral-50 rounded-xl p-3">
+                    <p class="text-sm text-neutral-500"><i class="fa fa-clock-o text-primary mr-2"></i>服务时间：工作日 8:30-18:00</p>
+                </div>
+            </div>
+
+            <!-- 会议室预约流程 -->
+            <div class="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div class="accordion-header cursor-pointer flex items-center justify-between px-4 py-4 border-b border-neutral-200" onclick="toggleAccordion(this)">
+                    <h2 class="text-lg font-bold text-neutral-600 flex items-center">
+                        <i class="fa fa-calendar text-primary mr-2"></i>会议室预约流程
+                    </h2>
+                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="px-4 py-4">
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <span class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span>
+                                <p class="text-sm">登录企业OA系统，进入「会议管理」模块</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span>
+                                <p class="text-sm">选择日期、时段及会议室（查看实时可用状态）</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span>
+                                <p class="text-sm">填写会议主题、参会人员，上传会议材料</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">4</span>
+                                <p class="text-sm">提交申请，系统自动发送会议通知</p>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 bg-primary text-white py-3 rounded-xl font-medium">
+                            立即预约会议室
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 打印操作指南 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-print text-primary mr-2"></i>打印复印扫描操作指南
+                </h2>
+                <div class="space-y-3">
+                    <div class="border border-neutral-200 rounded-xl p-3">
+                        <h3 class="font-semibold text-sm mb-2 flex items-center">
+                            <i class="fa fa-file-text-o text-primary mr-2"></i>打印操作
+                        </h3>
+                        <ol class="text-sm text-neutral-500 space-y-1 list-decimal list-inside">
+                            <li>电脑连接企业内网打印机</li>
+                            <li>选择对应打印机并设置打印参数</li>
+                            <li>刷卡验证身份后取件</li>
+                        </ol>
+                    </div>
+                    <div class="border border-neutral-200 rounded-xl p-3">
+                        <h3 class="font-semibold text-sm mb-2 flex items-center">
+                            <i class="fa fa-files-o text-primary mr-2"></i>复印操作
+                        </h3>
+                        <ol class="text-sm text-neutral-500 space-y-1 list-decimal list-inside">
+                            <li>刷卡登录打印机面板</li>
+                            <li>放置原稿，选择复印参数</li>
+                            <li>按开始键，完成后取件</li>
+                        </ol>
+                    </div>
+                    <div class="border border-neutral-200 rounded-xl p-3">
+                        <h3 class="font-semibold text-sm mb-2 flex items-center">
+                            <i class="fa fa-scanner text-primary mr-2"></i>扫描操作
+                        </h3>
+                        <ol class="text-sm text-neutral-500 space-y-1 list-decimal list-inside">
+                            <li>刷卡登录打印机面板</li>
+                            <li>放置原稿，选择扫描到邮箱</li>
+                            <li>输入邮箱地址，按开始键</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 福利体系模块 -->
+        <div id="tab-benefits" class="tab-content">
+            <!-- 薪资构成 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-money text-primary mr-2"></i>薪资构成
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-primary-light rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-credit-card text-white"></i>
+                            </div>
+                            <span class="font-medium">基本工资</span>
+                        </div>
+                        <span class="text-xl font-bold text-primary">60%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-primary-light rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-trophy text-white"></i>
+                            </div>
+                            <span class="font-medium">绩效奖金</span>
+                        </div>
+                        <span class="text-xl font-bold text-primary">25%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-primary-light rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-gift text-white"></i>
+                            </div>
+                            <span class="font-medium">补贴福利</span>
+                        </div>
+                        <span class="text-xl font-bold text-primary">15%</span>
+                    </div>
+                </div>
+                <div class="mt-4 bg-neutral-50 rounded-xl p-3">
+                    <p class="text-sm text-neutral-500"><i class="fa fa-calendar-check-o text-primary mr-2"></i>发薪日：每月15日（遇节假日提前）</p>
+                </div>
+            </div>
+
+            <!-- 社保公积金比例 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-pie-chart text-primary mr-2"></i>社保&amp;公积金比例
+                </h2>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-primary-light rounded-xl p-3">
+                        <h3 class="font-semibold text-primary-dark text-center mb-3">企业缴纳</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span>养老</span>
+                                <span class="font-medium">16%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>医疗</span>
+                                <span class="font-medium">9%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>失业</span>
+                                <span class="font-medium">0.5%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 3%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>公积金</span>
+                                <span class="font-medium">12%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-neutral-50 rounded-xl p-3">
+                        <h3 class="font-semibold text-neutral-600 text-center mb-3">个人缴纳</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span>养老</span>
+                                <span class="font-medium">8%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-neutral-400 h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>医疗</span>
+                                <span class="font-medium">2%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-neutral-400 h-2 rounded-full" style="width: 10%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>失业</span>
+                                <span class="font-medium">0.3%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-neutral-400 h-2 rounded-full" style="width: 2%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>公积金</span>
+                                <span class="font-medium">12%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-neutral-400 h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full bg-primary-light text-primary py-2 rounded-xl font-medium text-sm">
+                    查看详细说明
+                </button>
+            </div>
+
+            <!-- 假期类型 -->
+            <div class="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div class="accordion-header cursor-pointer flex items-center justify-between px-4 py-4 border-b border-neutral-200" onclick="toggleAccordion(this)">
+                    <h2 class="text-lg font-bold text-neutral-600 flex items-center">
+                        <i class="fa fa-calendar text-primary mr-2"></i>假期类型与申请
+                    </h2>
+                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="px-4 py-4 space-y-2">
+                        <div class="flex items-center justify-between p-3 border border-neutral-200 rounded-xl">
+                            <div class="flex items-center">
+                                <i class="fa fa-flag text-primary mr-3"></i>
+                                <span class="font-medium text-sm">法定节假日</span>
+                            </div>
+                            <span class="text-sm text-neutral-500">11天/年</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 border border-neutral-200 rounded-xl">
+                            <div class="flex items-center">
+                                <i class="fa fa-coffee text-primary mr-3"></i>
+                                <span class="font-medium text-sm">带薪年假</span>
+                            </div>
+                            <span class="text-sm text-neutral-500">5-15天/年</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 border border-neutral-200 rounded-xl">
+                            <div class="flex items-center">
+                                <i class="fa fa-medkit text-primary mr-3"></i>
+                                <span class="font-medium text-sm">病假</span>
+                            </div>
+                            <span class="text-sm text-neutral-500">按规定申请</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 border border-neutral-200 rounded-xl">
+                            <div class="flex items-center">
+                                <i class="fa fa-heart text-primary mr-3"></i>
+                                <span class="font-medium text-sm">婚假</span>
+                            </div>
+                            <span class="text-sm text-neutral-500">3天</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 border border-neutral-200 rounded-xl">
+                            <div class="flex items-center">
+                                <i class="fa fa-female text-primary mr-3"></i>
+                                <span class="font-medium text-sm">产假/陪产假</span>
+                            </div>
+                            <span class="text-sm text-neutral-500">158/15天</span>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button class="w-full bg-primary text-white py-3 rounded-xl font-medium">
+                            申请假期
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 员工专属福利 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-star text-primary mr-2"></i>员工专属福利
+                </h2>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="text-center p-3 bg-primary-light rounded-xl">
+                        <i class="fa fa-cutlery text-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-medium">餐补</p>
+                    </div>
+                    <div class="text-center p-3 bg-primary-light rounded-xl">
+                        <i class="fa fa-bus text-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-medium">交通补</p>
+                    </div>
+                    <div class="text-center p-3 bg-primary-light rounded-xl">
+                        <i class="fa fa-gift text-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-medium">节日福利</p>
+                    </div>
+                    <div class="text-center p-3 bg-primary-light rounded-xl">
+                        <i class="fa fa-heartbeat text-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-medium">年度体检</p>
+                    </div>
+                    <div class="text-center p-3 bg-primary-light rounded-xl">
+                        <i class="fa fa-users text-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-medium">团建活动</p>
+                    </div>
+                    <div class="text-center p-3 bg-primary-light rounded-xl">
+                        <i class="fa fa-graduation-cap text-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-medium">培训补贴</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 学习成长模块 -->
+        <div id="tab-learning" class="tab-content">
+            <!-- 新员工培训计划 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-line-chart text-primary mr-2"></i>新员工培养计划
+                </h2>
+                <div class="flex justify-between items-center mb-6">
+                    <div class="text-center">
+                        <div class="w-20 h-20 border-4 border-primary rounded-full flex items-center justify-center mb-2">
+                            <span class="text-2xl font-bold text-primary">30</span>
+                        </div>
+                        <p class="font-semibold text-sm">融入适应</p>
+                        <p class="text-xs text-neutral-400">Day 1-30</p>
+                    </div>
+                    <div class="flex-1 h-1 bg-primary mx-2"></div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 border-4 border-primary rounded-full flex items-center justify-center mb-2">
+                            <span class="text-2xl font-bold text-primary">60</span>
+                        </div>
+                        <p class="font-semibold text-sm">技能提升</p>
+                        <p class="text-xs text-neutral-400">Day 31-60</p>
+                    </div>
+                    <div class="flex-1 h-1 bg-primary mx-2"></div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 border-4 border-primary rounded-full flex items-center justify-center mb-2">
+                            <span class="text-2xl font-bold text-primary">90</span>
+                        </div>
+                        <p class="font-semibold text-sm">独立履职</p>
+                        <p class="text-xs text-neutral-400">Day 61-90</p>
+                    </div>
+                </div>
+                <div class="bg-primary-light rounded-xl p-4">
+                    <h3 class="font-semibold text-primary-dark mb-2">当前阶段：融入适应期</h3>
+                    <p class="text-sm text-neutral-500 mb-3">完成度：65%</p>
+                    <div class="w-full bg-white rounded-full h-3">
+                        <div class="bg-primary h-3 rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 导师制度 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-user-circle text-primary mr-2"></i>导师带教制度
+                </h2>
+                <div class="bg-primary-light rounded-xl p-4 mb-4">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="fa fa-user text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">张明 高级工程师</h3>
+                            <p class="text-sm text-neutral-500">入职5年 | 技术部</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-white rounded-lg p-2">
+                            <p class="text-primary font-bold text-lg">15</p>
+                            <p class="text-xs text-neutral-500">带教人数</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-2">
+                            <p class="text-primary font-bold text-lg">98%</p>
+                            <p class="text-xs text-neutral-500">好评率</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-2">
+                            <p class="text-primary font-bold text-lg">4.9</p>
+                            <p class="text-xs text-neutral-500">评分</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center">
+                        <i class="fa fa-check-circle text-primary mr-3"></i>
+                        <span class="text-sm">专属1V1导师指导</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa fa-check-circle text-primary mr-3"></i>
+                        <span class="text-sm">定制成长方案</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa fa-check-circle text-primary mr-3"></i>
+                        <span class="text-sm">全程答疑陪伴</span>
+                    </div>
+                </div>
+                <button class="w-full mt-4 bg-primary text-white py-3 rounded-xl font-medium">
+                    联系我的导师
+                </button>
+            </div>
+
+            <!-- 内部学习平台 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-play-circle text-primary mr-2"></i>内部学习平台
+                </h2>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-neutral-50 rounded-xl p-3">
+                        <div class="w-full h-24 bg-primary-light rounded-lg mb-2 flex items-center justify-center">
+                            <i class="fa fa-book text-primary text-3xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-sm">新员工必修课</h3>
+                        <p class="text-xs text-neutral-500">12门课程</p>
+                    </div>
+                    <div class="bg-neutral-50 rounded-xl p-3">
+                        <div class="w-full h-24 bg-primary-light rounded-lg mb-2 flex items-center justify-center">
+                            <i class="fa fa-code text-primary text-3xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-sm">专业技能课</h3>
+                        <p class="text-xs text-neutral-500">56门课程</p>
+                    </div>
+                </div>
+                <button class="w-full bg-primary text-white py-3 rounded-xl font-medium">
+                    进入学习平台
+                </button>
+            </div>
+
+            <!-- 职业发展路径 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-sitemap text-primary mr-2"></i>职业发展路径
+                </h2>
+                <div class="flex items-center justify-between">
+                    <div class="text-center">
+                        <div class="w-14 h-14 border-2 border-primary rounded-full flex items-center justify-center mb-2 bg-primary-light">
+                            <span class="text-xs font-bold text-primary">新员工</span>
+                        </div>
+                    </div>
+                    <i class="fa fa-arrow-right text-primary"></i>
+                    <div class="text-center">
+                        <div class="w-14 h-14 border-2 border-primary rounded-full flex items-center justify-center mb-2">
+                            <span class="text-xs font-bold text-primary">初级<br>专员</span>
+                        </div>
+                    </div>
+                    <i class="fa fa-arrow-right text-primary"></i>
+                    <div class="text-center">
+                        <div class="w-14 h-14 border-2 border-primary rounded-full flex items-center justify-center mb-2">
+                            <span class="text-xs font-bold text-primary">中级<br>专员</span>
+                        </div>
+                    </div>
+                    <i class="fa fa-arrow-right text-primary"></i>
+                    <div class="text-center">
+                        <div class="w-14 h-14 border-2 border-primary rounded-full flex items-center justify-center mb-2">
+                            <span class="text-xs font-bold text-primary">管理/<br>专家</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 bg-neutral-50 rounded-xl p-3">
+                    <p class="text-sm text-neutral-500"><i class="fa fa-info-circle text-primary mr-2"></i>双通道发展：管理序列 + 专业技术序列</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 生活服务模块 -->
+        <div id="tab-life" class="tab-content">
+            <!-- 食堂菜单 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-cutlery text-primary mr-2"></i>公司食堂今日菜单
+                </h2>
+                <div class="space-y-3">
+                    <div class="bg-primary-light rounded-xl p-3">
+                        <h3 class="font-semibold text-primary-dark mb-2 flex items-center">
+                            <i class="fa fa-sun-o mr-2"></i>早餐 7:30-9:00
+                        </h3>
+                        <p class="text-sm">豆浆 · 肉包 · 茶叶蛋 · 白粥 · 小菜</p>
+                    </div>
+                    <div class="bg-primary-light rounded-xl p-3">
+                        <h3 class="font-semibold text-primary-dark mb-2 flex items-center">
+                            <i class="fa fa-sun mr-2"></i>午餐 11:30-13:00
+                        </h3>
+                        <p class="text-sm">红烧肉 · 清炒时蔬 · 番茄炒蛋 · 米饭 · 例汤</p>
+                    </div>
+                    <div class="bg-primary-light rounded-xl p-3">
+                        <h3 class="font-semibold text-primary-dark mb-2 flex items-center">
+                            <i class="fa fa-moon-o mr-2"></i>晚餐 17:30-19:00
+                        </h3>
+                        <p class="text-sm">番茄鸡蛋面 · 凉拌黄瓜 · 馒头 · 小米粥</p>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-sm text-neutral-500">
+                    <span><i class="fa fa-credit-card text-primary mr-1"></i>支持刷工牌消费</span>
+                    <span class="text-primary font-medium">查看明日菜单 →</span>
+                </div>
+            </div>
+
+            <!-- 班车时刻表 -->
+            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-bus text-primary mr-2"></i>班车时刻表
+                </h2>
+                <div class="space-y-3">
+                    <div class="border border-neutral-200 rounded-xl p-3">
+                        <h3 class="font-semibold text-sm mb-2 flex items-center">
+                            <i class="fa fa-arrow-right text-primary mr-2"></i>园区 → 市区
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">7:30</span>
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">12:00</span>
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">18:00</span>
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">20:30</span>
+                        </div>
+                    </div>
+                    <div class="border border-neutral-200 rounded-xl p-3">
+                        <h3 class="font-semibold text-sm mb-2 flex items-center">
+                            <i class="fa fa-arrow-left text-primary mr-2"></i>市区 → 园区
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">8:30</span>
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">13:00</span>
+                            <span class="bg-primary-light text-primary px-3 py-1 rounded-full text-sm">19:00</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full mt-4 bg-primary-light text-primary py-2 rounded-xl font-medium text-sm">
+                    查看详细路线及站点
+                </button>
+            </div>
+
+            <!-- 员工宿舍申请 -->
+            <div class="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div class="accordion-header cursor-pointer flex items-center justify-between px-4 py-4 border-b border-neutral-200" onclick="toggleAccordion(this)">
+                    <h2 class="text-lg font-bold text-neutral-600 flex items-center">
+                        <i class="fa fa-home text-primary mr-2"></i>员工宿舍申请
+                    </h2>
+                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="px-4 py-4">
+                        <div class="bg-primary-light rounded-xl p-3 mb-4">
+                            <h3 class="font-semibold text-primary-dark mb-2">申请条件</h3>
+                            <ul class="text-sm space-y-1">
+                                <li>• 入职满30天的正式员工</li>
+                                <li>• 未领取住房补贴</li>
+                                <li>• 市区无自有住房</li>
+                            </ul>
+                        </div>
+                        <div class="bg-neutral-50 rounded-xl p-3 mb-4">
+                            <h3 class="font-semibold text-neutral-600 mb-2">费用标准</h3>
+                            <div class="flex justify-between text-sm">
+                                <span>四人间</span>
+                                <span class="font-medium">300元/月</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>双人间</span>
+                                <span class="font-medium">500元/月</span>
+                            </div>
+                            <p class="text-xs text-neutral-400 mt-1">* 水电费自理，物业费全免</p>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <h3 class="font-semibold text-sm">申请流程</h3>
+                            <div class="flex items-center text-sm">
+                                <span class="w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">1</span>
+                                <span>线上提交申请材料</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">2</span>
+                                <span>行政部审核（3个工作日）</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">3</span>
+                                <span>办理入住手续</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 rounded-xl font-medium">
+                            立即申请
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 周边生活配套 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h2 class="text-lg font-bold text-neutral-600 mb-4 flex items-center">
+                    <i class="fa fa-map text-primary mr-2"></i>周边生活配套
+                </h2>
+                <div class="w-full h-40 bg-primary-light rounded-xl mb-4 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fa fa-map-marker text-primary text-3xl mb-2"></i>
+                        <p class="text-sm text-neutral-500">园区周边配套地图</p>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center">
+                            <i class="fa fa-shopping-cart text-primary mr-3"></i>
+                            <span class="text-sm">生活超市</span>
+                        </div>
+                        <span class="text-sm text-neutral-500">步行5分钟</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center">
+                            <i class="fa fa-bus text-primary mr-3"></i>
+                            <span class="text-sm">公交站</span>
+                        </div>
+                        <span class="text-sm text-neutral-500">步行3分钟</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center">
+                            <i class="fa fa-cutlery text-primary mr-3"></i>
+                            <span class="text-sm">餐饮街</span>
+                        </div>
+                        <span class="text-sm text-neutral-500">步行8分钟</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center">
+                            <i class="fa fa-hospital-o text-primary mr-3"></i>
+                            <span class="text-sm">社区医院</span>
+                        </div>
+                        <span class="text-sm text-neutral-500">步行15分钟</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center">
+                            <i class="fa fa-bank text-primary mr-3"></i>
+                            <span class="text-sm">银行ATM</span>
+                        </div>
+                        <span class="text-sm text-neutral-500">园区内</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50">
+        <div class="flex justify-around items-center py-2">
+            <button class="nav-item flex flex-col items-center px-4 py-1 text-primary" onclick="switchTab('onboarding', this, '入职指南')">
+                <i class="fa fa-id-card-o text-xl mb-1"></i>
+                <span class="text-xs font-medium">入职</span>
+            </button>
+            <button class="nav-item flex flex-col items-center px-4 py-1 text-neutral-400" onclick="switchTab('office', this, '办公指南')">
+                <i class="fa fa-desktop text-xl mb-1"></i>
+                <span class="text-xs font-medium">办公</span>
+            </button>
+            <button class="nav-item flex flex-col items-center px-4 py-1 text-neutral-400" onclick="switchTab('benefits', this, '福利体系')">
+                <i class="fa fa-heart text-xl mb-1"></i>
+                <span class="text-xs font-medium">福利</span>
+            </button>
+            <button class="nav-item flex flex-col items-center px-4 py-1 text-neutral-400" onclick="switchTab('learning', this, '学习成长')">
+                <i class="fa fa-graduation-cap text-xl mb-1"></i>
+                <span class="text-xs font-medium">学习</span>
+            </button>
+            <button class="nav-item flex flex-col items-center px-4 py-1 text-neutral-400" onclick="switchTab('life', this, '生活服务')">
+                <i class="fa fa-life-ring text-xl mb-1"></i>
+                <span class="text-xs font-medium">生活</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // 切换标签页
+        function switchTab(tabId, navItem, title) {
+            // 隐藏所有内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 显示选中的内容
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            // 更新导航状态
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('text-primary');
+                item.classList.add('text-neutral-400');
+            });
+            navItem.classList.remove('text-neutral-400');
+            navItem.classList.add('text-primary');
+            
+            // 更新标题
+            document.getElementById('page-title').textContent = title;
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 手风琴切换
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.fa-chevron-down');
+            
+            // 切换内容显示
+            content.classList.toggle('active');
+            
+            // 旋转图标
+            icon.classList.toggle('rotate-180');
+        }
+
+        // QA问答切换
+        function toggleQA(question) {
+            const answer = question.nextElementSibling;
+            const icon = question.querySelector('.fa-plus');
+            
+            // 切换答案显示
+            answer.classList.toggle('hidden');
+            
+            // 切换图标
+            if (answer.classList.contains('hidden')) {
+                icon.classList.remove('fa-minus', 'rotate-45');
+                icon.classList.add('fa-plus');
+            } else {
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus', 'rotate-45');
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 默认展开第一个手风琴
+            const firstAccordion = document.querySelector('.accordion-content');
+            if (firstAccordion) {
+                firstAccordion.classList.add('active');
+                const firstIcon = firstAccordion.previousElementSibling.querySelector('.fa-chevron-down');
+                if (firstIcon) {
+                    firstIcon.classList.add('rotate-180');
+                }
+            }
+        });
+    </script>
+
+</body></html>
